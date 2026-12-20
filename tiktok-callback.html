@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comang Shorts Upload - TikTok connected</title>
+<style>body{font-family:'Segoe UI',Arial,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#111}</style></head>
+<body>
+<h1>Comang Shorts Upload</h1>
+<p id="msg">처리 중... / Processing...</p>
+<script>
+var q = new URLSearchParams(location.search), m = document.getElementById("msg");
+if (q.get("error")) {
+  m.textContent = "TikTok 연결이 취소되었거나 실패했습니다 / Connection failed: " + q.get("error") + " " + (q.get("error_description") || "");
+} else if (q.get("code")) {
+  m.textContent = "TikTok 승인을 받았습니다. 코망 서버에서 연결을 마무리합니다... / Authorization received. Finishing on our server...";
+  setTimeout(function () { location.href = "http://localhost:5678/webhook/tiktok-callback" + location.search; }, 1200);
+} else {
+  m.textContent = "잘못된 접근입니다 / Invalid request.";
+}
+</script>
+</body></html>
